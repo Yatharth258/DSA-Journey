@@ -1,4 +1,4 @@
-//Detect a cycle in an undirected graph using DFS
+//Detect a cycle in an directed graph using DFS
 
 
 
