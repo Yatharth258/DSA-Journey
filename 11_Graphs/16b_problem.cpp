@@ -6,7 +6,7 @@ using namespace std;
 
 class Solution {
 public:
-
+ 
     // Question: Find Eventual Safe Nodes using BFS (Kahn's Algorithm)
 
     vector<int> eventualSafeNodes(int V, vector<int> adj[]) {
