@@ -1,10 +1,5 @@
 //Alien Dictionary
 
-
-/*
-Problem: Alien Dictionary (GFG)
-*/
-
 #include <bits/stdc++.h>
 using namespace std;
 
