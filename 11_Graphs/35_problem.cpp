@@ -3,6 +3,7 @@
 using namespace std;
 
 // Problem: Accounts Merge (LeetCode 721)
+// Technique: DSU - Union by Size + Path Compression
 
 class DisjointSet {
 public:
@@ -46,20 +47,22 @@ public:
 
 class Solution {
 public:
-    vector<vector<string>> mergeDetails(vector<vector<string>>& details) {
+    vector<vector<string>> accountsMerge(
+        vector<vector<string>>& accounts
+    ) {
 
-        int n = details.size();
+        int n = accounts.size();
 
         DisjointSet ds(n);
 
         unordered_map<string, int> mapMailNode;
 
-        // Step 1: Connect accounts sharing an email
+        // Step 1: Connect accounts having common emails
         for (int i = 0; i < n; i++) {
 
-            for (int j = 1; j < details[i].size(); j++) {
+            for (int j = 1; j < accounts[i].size(); j++) {
 
-                string mail = details[i][j];
+                string mail = accounts[i][j];
 
                 if (mapMailNode.find(mail) == mapMailNode.end()) {
                     mapMailNode[mail] = i;
@@ -70,7 +73,7 @@ public:
             }
         }
 
-        // Step 2: Collect emails under their ultimate parent
+        // Step 2: Group emails according to ultimate parent
         vector<vector<string>> mergedMail(n);
 
         for (auto it : mapMailNode) {
@@ -81,7 +84,7 @@ public:
             mergedMail[node].push_back(mail);
         }
 
-        // Step 3: Sort emails and build final answer
+        // Step 3: Sort emails and construct final answer
         vector<vector<string>> ans;
 
         for (int i = 0; i < n; i++) {
@@ -94,7 +97,7 @@ public:
 
             vector<string> temp;
 
-            temp.push_back(details[i][0]);
+            temp.push_back(accounts[i][0]);
 
             for (auto mail : mergedMail[i]) {
                 temp.push_back(mail);
@@ -103,22 +106,25 @@ public:
             ans.push_back(temp);
         }
 
+        // Optional: Sort accounts for deterministic output
+        sort(ans.begin(), ans.end());
+
         return ans;
     }
 };
 
 int main() {
 
-    vector<vector<string>> details = {
+    vector<vector<string>> accounts = {
         {"John", "johnsmith@mail.com", "john_newyork@mail.com"},
-        {"John", "johnsmith@mail.com", "john00@mail.com"},
+        {"John",  "john00@mail.com" , "johnsmith@mail.com"},
         {"Mary", "mary@mail.com"},
         {"John", "johnnybravo@mail.com"}
     };
 
     Solution obj;
 
-    vector<vector<string>> ans = obj.mergeDetails(details);
+    vector<vector<string>> ans = obj.accountsMerge(accounts);
 
     for (auto account : ans) {
         for (auto value : account) {
@@ -130,10 +136,11 @@ int main() {
     return 0;
 }
 
-// Time Complexity: O(M log M) approximately
-// M is the total number of emails. Emails are grouped using
-// DSU and then sorted within merged accounts.
+// Time Complexity: O(M log M + N * α(N)) approximately
+// M = Total number of email entries.
+// N = Number of accounts.
+// Sorting the emails dominates the complexity.
 
 // Space Complexity: O(N + M)
-// DSU stores N accounts, and the map and mergedMail
-// structure store up to M unique emails.
+// DSU stores N accounts, while the map and mergedMail
+// store up to M unique emails.
